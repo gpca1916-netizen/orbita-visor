@@ -1,0 +1,38 @@
+name: Publicar Órbita
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Descargar paquete del sitio
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 5 --retry-delay 5 -A "orbita-build" -o site.zip "https://envs.sh/zS8zzJY4.zip"
+          echo "be0a88bd14d62cde063bb5cef2a7cc5e57b8b733c1e8218c21ef2908cc21fd8b  site.zip" | sha256sum -c -
+          rm -rf _site && mkdir -p _site
+          unzip -q site.zip -d _site
+          test -f _site/index.html
+          find _site -maxdepth 2 -type f
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
