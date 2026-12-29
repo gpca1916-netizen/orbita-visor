@@ -24,8 +24,8 @@ jobs:
       - name: Descargar paquete del sitio
         run: |
           set -euo pipefail
-          curl -fsSL --retry 5 --retry-delay 5 -A "orbita-build" -o site.zip "https://envs.sh/zS8zzJY4.zip"
-          echo "be0a88bd14d62cde063bb5cef2a7cc5e57b8b733c1e8218c21ef2908cc21fd8b  site.zip" | sha256sum -c -
+          curl -fsSL --retry 5 --retry-delay 5 -A "orbita-build" -o site.zip "https://envs.sh/c1CKo2ey.zip"
+          echo "d7522afb7cd312888ccbf88985e40cf01824d9975eb1160695dcc4f8f43d8fbc  site.zip" | sha256sum -c -
           rm -rf _site && mkdir -p _site
           unzip -q site.zip -d _site
           test -f _site/index.html
